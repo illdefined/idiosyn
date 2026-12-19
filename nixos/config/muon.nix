@@ -185,26 +185,7 @@ imports = [
         supportedFeatures = phys ++ riscv;
         sshKey = "/etc/keys/nix-ssh";
       }
-      {
-        hostName = "ci-builder.nyantec.com";
-        protocol = "ssh";
-        sshUser = "nix-ssh";
-        maxJobs = 8;
-        speedFactor = 16;
-        systems = [ "x86_64-linux" ];
-        supportedFeatures = phys ++ x86-64;
-        sshKey = "/etc/keys/nix-ssh";
-      }
-    ] ++ (lib.range 9 11 |> map (num: {
-      hostName = "build-worker-${lib.fixedWidthNumber 2 num}";
-      protocol = "ssh-ng";
-      sshUser = "root";
-      maxJobs = 2;
-      speedFactor = 8;
-      systems = [ "x86_64-linux" "i686-linux" "riscv64-linux" "aarch64-linux" ];
-      supportedFeatures = virt ++ x86-64;
-      sshKey = "/etc/keys/nix-ssh";
-    }));
+    ];
 
     gc.options = lib.mkForce "--delete-older-than 90d";
     settings.system-features = phys ++ x86-64 ++ riscv ++ aarch;
